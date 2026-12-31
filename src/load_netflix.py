@@ -1,10 +1,10 @@
-import os
 from pathlib import Path
 
 import pandas as pd
 import requests
-from dotenv import load_dotenv
-from sqlalchemy import create_engine, text
+from sqlalchemy import text
+
+from db import get_engine
 
 URL = "https://www.netflix.com/tudum/top10/data/all-weeks-countries.tsv"
 FILE = Path("data/netflix_countries.tsv")
@@ -26,13 +26,7 @@ def read_file():
 
 
 def save(df):
-    load_dotenv()
-    user = os.environ["POSTGRES_USER"]
-    password = os.environ["POSTGRES_PASSWORD"]
-    db = os.environ["POSTGRES_DB"]
-    engine = create_engine(f"postgresql+psycopg2://{user}:{password}@localhost:5433/{db}")
-
-    with engine.begin() as conn:
+    with get_engine().begin() as conn:
         conn.execute(text(f"TRUNCATE TABLE {TABLE}"))
         df.to_sql(TABLE, conn, if_exists="append", index=False, chunksize=5000, method="multi")
 
