@@ -1,0 +1,13 @@
+name: netflix_hits
+version: "1.0.0"
+profile: netflix_hits
+
+model-paths: ["models"]
+
+flags:
+  send_anonymous_usage_stats: false
+
+models:
+  netflix_hits:
+    staging:
+      +materialized: table

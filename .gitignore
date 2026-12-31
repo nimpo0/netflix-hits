@@ -3,3 +3,6 @@
 data/
 __pycache__/
 *.docx
+target/
+logs/
+.user.yml

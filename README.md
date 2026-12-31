@@ -2,11 +2,13 @@
 
 Analysis of Netflix weekly Top 10 charts across 94 countries since 2021.
 
-**Tech stack:** Python, pandas, PostgreSQL, Docker
+**Tech stack:** Python, pandas, PostgreSQL, dbt, Docker
 
 Top 10 TV shows in Ukraine, week ending December 27, 2026:
 
-![Top 10 TV shows in Ukraine](ukraine_top10.png)
+![Top 10 TV shows in Ukraine](images/ukraine_top10.png)
+
+SQL analysis with results: [notebooks/analysis.ipynb](notebooks/analysis.ipynb)
 
 ## Data sources
 
@@ -41,4 +43,5 @@ docker compose cp sql/02_create_raw_imdb.sql db:/tmp/create_imdb.sql
 docker compose exec db psql -U netflix_user -d netflix -f /tmp/create_imdb.sql
 .venv\Scripts\python src/load_netflix.py
 .venv\Scripts\python src/load_imdb.py
+.venv\Scripts\python src/run_dbt.py run
 ```
