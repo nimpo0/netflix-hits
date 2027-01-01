@@ -13,6 +13,7 @@ SQL analysis with results: [notebooks/analysis.ipynb](notebooks/analysis.ipynb)
 ## Data sources
 
 | Source | What it provides | Rows loaded |
+| --- | --- | --- |
 | [Netflix Top 10](https://www.netflix.com/tudum/top10) | Weekly rankings by country | 534,520 |
 | [IMDb datasets](https://developer.imdb.com/non-commercial-datasets/) | Type, year, runtime and genres of movies and TV shows | 1,374,069 |
 | [IMDb datasets](https://developer.imdb.com/non-commercial-datasets/) | Ratings and number of votes | 1,749,636 |
@@ -43,5 +44,5 @@ docker compose cp sql/02_create_raw_imdb.sql db:/tmp/create_imdb.sql
 docker compose exec db psql -U netflix_user -d netflix -f /tmp/create_imdb.sql
 .venv\Scripts\python src/load_netflix.py
 .venv\Scripts\python src/load_imdb.py
-.venv\Scripts\python src/run_dbt.py run
+.venv\Scripts\python src/run_dbt.py build
 ```
