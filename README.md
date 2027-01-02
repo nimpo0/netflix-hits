@@ -1,6 +1,6 @@
 # Netflix Hits
 
-Analysis of Netflix weekly Top 10 charts across 94 countries since 2021.
+Analysis of Netflix weekly Top 10 charts across 93 countries since 2021.
 
 **Tech stack:** Python, pandas, PostgreSQL, dbt, Docker
 
@@ -21,6 +21,19 @@ SQL analysis with results: [notebooks/analysis.ipynb](notebooks/analysis.ipynb)
 Data files are not included in this repository. IMDb data is for personal and non-commercial use only.
 
 Information courtesy of IMDb (https://www.imdb.com). Used with permission.
+
+## Data quality
+
+15 automated dbt tests run with every build.
+
+| Found problem | How it was found | What I did |
+| --- | --- | --- |
+| One country's charts stop in 2022, so it has 252 missing weeks | `country_has_every_week` | Excluded in `stg_netflix_top10`, 93 countries remain |
+| Different films share a name in the same chart, like "Inheritance" and "The Mummy" (27 charts) | `title_appears_once_in_chart` | Kept as a warning and documented as a limitation |
+| "Flood" was matched to the wrong film | Manual check of 30 matches | Fixed in `manual_matches.csv` |
+| Two different films share the name "Leo" | Manual review | Documented as a limitation |
+
+To check the tests themselves, I added a broken row (place 11): 3 tests failed as expected.
 
 ## Getting started
 

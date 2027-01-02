@@ -1,0 +1,23 @@
+version: 2
+
+models:
+  - name: stg_netflix_top10
+    columns:
+      - name: week_date
+        data_tests:
+          - not_null
+      - name: show_title
+        data_tests:
+          - not_null
+      - name: category
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Films", "TV"]
+
+  - name: stg_imdb_titles
+    columns:
+      - name: imdb_id
+        data_tests:
+          - unique
+          - not_null

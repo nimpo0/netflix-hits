@@ -1,0 +1,16 @@
+version: 2
+
+models:
+  - name: dim_titles
+    columns:
+      - name: match_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["single", "clear", "review", "unmatched", "manual", "not_in_imdb"]
+      - name: imdb_id
+        data_tests:
+          - relationships:
+              arguments:
+                to: ref('stg_imdb_titles')
+                field: imdb_id
